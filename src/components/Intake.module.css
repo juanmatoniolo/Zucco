@@ -1,0 +1,213 @@
+.intake {
+  display: grid;
+  gap: var(--e-5);
+}
+
+.casillero {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.leyenda {
+  padding: 0;
+  margin-block-end: var(--e-4);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-2);
+}
+
+/* Fila tipo iOS: mosaico con ícono, texto y círculo de check */
+.opcion {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--e-3);
+  min-block-size: 4rem;
+  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-3);
+  border-radius: var(--r-tarjeta);
+  background: var(--papel);
+  box-shadow:
+    inset 0 0 0 1px var(--linea),
+    0 1px 2px rgb(32 33 36 / 0.04);
+  cursor: pointer;
+  transition:
+    box-shadow var(--t-medio) var(--ease-out),
+    transform var(--t-medio) var(--ease-out),
+    background-color var(--t-medio) var(--ease-out);
+}
+
+.radio {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+  color: var(--tinta-fuerte);
+  transition:
+    background-color var(--t-medio) var(--ease-out),
+    color var(--t-medio) var(--ease-out),
+    transform var(--t-medio) var(--ease-out);
+}
+
+.icono svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  stroke-width: 1.75;
+}
+
+.texto {
+  font-weight: 600;
+  font-size: var(--t-cuerpo);
+  line-height: 1.25;
+}
+
+.check {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+.check circle {
+  fill: var(--papel);
+  stroke: var(--texto-2);
+  stroke-width: 1.5;
+  transition:
+    fill var(--t-rapido) var(--ease-out),
+    stroke var(--t-rapido) var(--ease-out);
+}
+
+.check path {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-origin: center;
+  transform: scale(0.6);
+  transition:
+    opacity var(--t-rapido) var(--ease-out),
+    transform var(--t-medio) var(--ease-out);
+}
+
+/* Marcada */
+.opcion:has(.radio:checked) {
+  background: var(--fondo-suave);
+  box-shadow:
+    inset 0 0 0 2px var(--tinta-fuerte),
+    0 8px 24px rgb(46 107 60 / 0.16);
+}
+
+.opcion:has(.radio:checked) .icono {
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+}
+
+.opcion:has(.radio:checked) .check circle {
+  fill: var(--tinta-fuerte);
+  stroke: var(--tinta-fuerte);
+}
+
+.opcion:has(.radio:checked) .check path {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.opcion:has(.radio:focus-visible) {
+  outline: 3px solid var(--tinta-fuerte);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .opcion:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px var(--linea),
+      0 10px 28px rgb(32 33 36 / 0.08);
+  }
+
+  .opcion:hover .icono {
+    transform: scale(1.06);
+  }
+
+  .opcion:has(.radio:checked):hover {
+    box-shadow:
+      inset 0 0 0 2px var(--tinta-fuerte),
+      0 10px 28px rgb(46 107 60 / 0.18);
+  }
+}
+
+.opcion:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion,
+  .icono,
+  .check circle,
+  .check path {
+    transition: none;
+  }
+
+  .opcion:hover,
+  .opcion:active,
+  .opcion:hover .icono {
+    transform: none;
+  }
+}
+
+.cta {
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding-inline: var(--e-4);
+  font-size: 1.0625rem;
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .opciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+
+  .cta {
+    inline-size: auto;
+    justify-self: start;
+    padding-inline: var(--e-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .opciones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (forced-colors: active) {
+  .opcion {
+    border: 1px solid ButtonText;
+  }
+
+  .opcion:has(.radio:checked) {
+    outline: 2px solid Highlight;
+  }
+}

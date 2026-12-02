@@ -1,0 +1,240 @@
+.hoja {
+  padding-block: var(--e-4) var(--e-7);
+}
+
+.hojaInterior {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.hojaTexto {
+  display: grid;
+  gap: var(--e-5);
+  align-content: start;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 18px;
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+  box-shadow: 0 8px 24px rgb(46 107 60 / 0.22);
+}
+
+.icono svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+  stroke-width: 1.75;
+}
+
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-1);
+  list-style: none;
+  font-size: var(--t-chico);
+  color: var(--texto-2);
+}
+
+.migas li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+}
+
+.migas a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  text-decoration: none;
+}
+
+.migas svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.respuesta {
+  max-inline-size: var(--medida);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.acciones {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.cuerpo {
+  display: grid;
+  gap: var(--e-7);
+  padding-block: var(--e-7) var(--e-6);
+}
+
+.bloque {
+  display: grid;
+  gap: var(--e-4);
+  align-content: start;
+}
+
+/* Listas agrupadas: tarjeta gris con filas */
+.casillas,
+.papeles,
+.relacionadas {
+  list-style: none;
+  padding-inline: var(--e-5);
+  border-radius: var(--r-tarjeta);
+  background: var(--gris-1);
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+.casillas li,
+.papeles li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-3);
+  align-items: start;
+  padding-block: var(--e-4);
+}
+
+.casillas li + li,
+.papeles li + li,
+.relacionadas li + li {
+  border-block-start: 1px solid var(--linea);
+}
+
+.casillas svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.15rem;
+  color: var(--tinta-fuerte);
+}
+
+.casillas li:target {
+  margin-inline: calc(-1 * var(--e-5));
+  padding-inline: var(--e-5);
+  background: var(--fondo-suave);
+}
+
+.papeles li::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-block-start: 0.55rem;
+  border-radius: 50%;
+  background: var(--marca);
+}
+
+.nota {
+  font-size: var(--t-chico);
+  color: var(--texto-2);
+}
+
+.pasos {
+  list-style: none;
+  display: grid;
+  gap: var(--e-4);
+}
+
+.pasos li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-4);
+  align-items: start;
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--fondo-suave);
+  font-weight: 700;
+  font-size: var(--t-chico);
+  color: var(--tinta-fuerte);
+  font-variant-numeric: tabular-nums;
+}
+
+.pasos li > span:last-child {
+  padding-block-start: 0.15rem;
+}
+
+.faqs {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.faqs > div {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-5);
+  border-radius: var(--r-tarjeta);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+.faqs p {
+  color: var(--texto-2);
+}
+
+.relacionadas a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  min-block-size: 3.5rem;
+  color: var(--tinta-fuerte);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.relacionadas svg {
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--texto-2);
+}
+
+@media (hover: hover) {
+  .relacionadas a:hover span {
+    text-decoration: underline;
+  }
+}
+
+.descargo {
+  display: grid;
+  gap: var(--e-2);
+  font-size: var(--t-chico);
+  color: var(--texto-2);
+  max-inline-size: var(--medida);
+}
+
+@media (min-width: 40rem) {
+  .acciones {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hoja {
+    padding-block: var(--e-5) var(--e-8);
+  }
+
+
+  .cuerpo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--e-7);
+    row-gap: var(--e-8);
+  }
+
+  .descargo {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,162 +1,127 @@
 'use client';
 
-import { useState } from 'react';
+import { useActionState, useEffect, useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { enviarContacto } from '@/app/actions/contacto';
+import { LIMITES } from '@/lib/contacto';
+import styles from './Formulario.module.css';
+
+const inicial = { ok: false };
+
+const CAMPOS = [
+    { name: 'nombre', label: 'Nombre', type: 'text', autoComplete: 'name', required: true },
+    {
+        name: 'telefono',
+        label: 'Teléfono o WhatsApp',
+        type: 'tel',
+        autoComplete: 'tel',
+        inputMode: 'tel',
+        required: true,
+        ayuda: 'Con código de área, por ejemplo 3456 123456',
+    },
+    { name: 'email', label: 'Email (opcional)', type: 'email', autoComplete: 'email' },
+    {
+        name: 'mensaje',
+        label: '¿Qué pasó?',
+        multiline: true,
+        required: true,
+        ayuda: 'Contanos lo básico. Los detalles los vemos en la consulta.',
+    },
+];
 
 export default function Formulario() {
-    const [formData, setFormData] = useState({
-        nombre: '',
-        email: '',
-        telefono: '',
-        mensaje: '',
-    });
-    const [loading, setLoading] = useState(false);
-    const [success, setSuccess] = useState(false);
-    const [errorMsg, setErrorMsg] = useState('');
+    const [estado, accion, enviando] = useActionState(enviarContacto, inicial);
+    const formRef = useRef(null);
+    const v = estado.valores || {};
+    const e = estado.errores || {};
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        if (!formData.nombre || !formData.email || !formData.telefono || !formData.mensaje) {
-            alert('⚠️ Por favor completa todos los campos');
-            return;
-        }
-
-        setLoading(true);
-        setErrorMsg('');
-        setSuccess(false);
-
-        try {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL}/contactos.json`,
-                {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        ...formData,
-                        fecha: new Date().toISOString(),
-                        leido: 0, // 🔹 Guardamos como no leído
-                    }),
-                }
-            );
-
-            const data = await res.json();
-            console.log('📡 Firebase response:', res.status, data);
-
-            if (res.ok) {
-                setSuccess(true);
-                setFormData({ nombre: '', email: '', telefono: '', mensaje: '' });
-            } else {
-                setErrorMsg(`❌ Hubo un error al enviar el formulario (status: ${res.status})`);
-            }
-        } catch (err) {
-            console.error('🚨 Error al conectar con Firebase:', err);
-            setErrorMsg('🚨 No se pudo conectar con el servidor');
-        } finally {
-            setLoading(false);
-        }
-    };
+    // Tras un envío con errores, llevar el foco al primer campo inválido para que se anuncie.
+    useEffect(() => {
+        if (estado.errores) formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+    }, [estado]);
 
     return (
-        <section className="container my-5" id="contacto">
-            <div className="row justify-content-center">
-                <div className="col-lg-8">
-                    <div className="card shadow-lg p-4 border-0 rounded-3">
-                        <h2 className="text-center text-success fw-bold mb-3">Escribinos</h2>
-                        <p className="text-center text-muted mb-4">
-                            Dejá tus datos y nos pondremos en contacto con vos lo antes posible.
+        <section id="contacto" className={styles.seccion} aria-labelledby="contacto-titulo">
+            <div className={`contenedor ${styles.interior}`}>
+                <div className={styles.intro}>
+                    <h2 id="contacto-titulo">Escribinos</h2>
+                    <p>Dejanos tus datos y una idea de tu caso. Te respondemos al teléfono que nos dejes.</p>
+                </div>
+
+                {estado.ok ? (
+                    <div className={styles.exito} role="status">
+                        <Image src="/marca/logo-verde.webp" alt="" width={72} height={72} className={styles.sello} />
+                        <div>
+                            <p className={styles.exitoTitulo}>Recibimos tu consulta.</p>
+                            <p>
+                                Juan Cruz Zucco te va a responder al teléfono que dejaste. Si es urgente, escribinos por
+                                WhatsApp.
+                            </p>
+                        </div>
+                    </div>
+                ) : (
+                    <form ref={formRef} action={accion} noValidate className={styles.form}>
+                        {CAMPOS.map((c) => {
+                            const error = e[c.name];
+                            const describedBy = [c.ayuda && `${c.name}-ayuda`, error && `${c.name}-error`]
+                                .filter(Boolean)
+                                .join(' ');
+                            const props = {
+                                id: c.name,
+                                name: c.name,
+                                defaultValue: v[c.name] || '',
+                                maxLength: LIMITES[c.name],
+                                required: c.required,
+                                autoComplete: c.autoComplete,
+                                'aria-invalid': error ? true : false,
+                                'aria-describedby': describedBy || undefined,
+                                className: styles.control,
+                            };
+                            return (
+                                <div key={c.name} className={styles.campo} data-error={error ? '' : undefined}>
+                                    <label htmlFor={c.name} className="etiqueta">
+                                        {c.label}
+                                    </label>
+                                    {c.multiline ? (
+                                        <textarea rows={5} {...props} />
+                                    ) : (
+                                        <input type={c.type} inputMode={c.inputMode} {...props} />
+                                    )}
+                                    {c.ayuda && (
+                                        <p id={`${c.name}-ayuda`} className={styles.ayuda}>
+                                            {c.ayuda}
+                                        </p>
+                                    )}
+                                    {error && (
+                                        <p id={`${c.name}-error`} className={styles.error}>
+                                            {error}
+                                        </p>
+                                    )}
+                                </div>
+                            );
+                        })}
+
+                        {/* Campo trampa contra bots: oculto para personas y lectores de pantalla */}
+                        <div aria-hidden="true" className={styles.trampa}>
+                            <label htmlFor="empresa">No completar</label>
+                            <input id="empresa" name="empresa" type="text" tabIndex={-1} autoComplete="off" />
+                        </div>
+
+                        <p className={styles.aviso}>
+                            Usamos tus datos solo para responder tu consulta.{' '}
+                            <Link href="/privacidad">Política de privacidad</Link>
                         </p>
 
-                        <form onSubmit={handleSubmit}>
-                            {/* Nombre */}
-                            <div className="mb-3">
-                                <label htmlFor="nombre" className="form-label fw-semibold">Nombre</label>
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    id="nombre"
-                                    name="nombre"
-                                    value={formData.nombre}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
+                        <button type="submit" className={`boton boton-principal ${styles.enviar}`} disabled={enviando}>
+                            {enviando ? 'Enviando...' : 'Enviar consulta'}
+                        </button>
 
-                            {/* Email */}
-                            <div className="mb-3">
-                                <label htmlFor="email" className="form-label fw-semibold">Email</label>
-                                <input
-                                    type="email"
-                                    className="form-control"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                />
-                            </div>
-
-                            {/* Teléfono */}
-                            <div className="mb-3">
-                                <label htmlFor="telefono" className="form-label fw-semibold">Teléfono / WhatsApp</label>
-                                <input
-                                    type="tel"
-                                    className="form-control"
-                                    id="telefono"
-                                    name="telefono"
-                                    value={formData.telefono}
-                                    onChange={handleChange}
-                                    placeholder="+54 9 3456 123456"
-                                    required
-                                />
-                            </div>
-
-                            {/* Mensaje */}
-                            <div className="mb-3">
-                                <label htmlFor="mensaje" className="form-label fw-semibold">Mensaje</label>
-                                <textarea
-                                    className="form-control"
-                                    id="mensaje"
-                                    name="mensaje"
-                                    rows="4"
-                                    value={formData.mensaje}
-                                    onChange={handleChange}
-                                    required
-                                ></textarea>
-                            </div>
-
-                            {/* Botón */}
-                            <div className="d-grid">
-                                <button
-                                    type="submit"
-                                    className="btn btn-success btn-lg"
-                                    disabled={loading}
-                                >
-                                    {loading ? 'Enviando...' : 'Enviar mensaje'}
-                                </button>
-                            </div>
-                        </form>
-
-                        {/* Mensajes de feedback */}
-                        {success && (
-                            <div className="alert alert-success mt-3 text-center fw-semibold">
-                                ✅ ¡Gracias por contactarnos! Te responderemos pronto.
-                            </div>
-                        )}
-                        {errorMsg && (
-                            <div className="alert alert-danger mt-3 text-center fw-semibold">
-                                {errorMsg}
-                            </div>
-                        )}
-                    </div>
-                </div>
+                        <div aria-live="polite" className={styles.general}>
+                            {estado.error && <p className={styles.errorGeneral}>{estado.error}</p>}
+                        </div>
+                    </form>
+                )}
             </div>
         </section>
     );

@@ -1,35 +1,161 @@
-"use client";
-
-import About from "@/components/About";
+import Image from "next/image";
+import { LuChevronRight } from "react-icons/lu";
+import { FaLinkedin } from "react-icons/fa";
+import SiteHeader from "@/components/SiteHeader";
+import Intake from "@/components/Intake";
+import Formulario from "@/components/Formulario";
+import Cierre from "@/components/Cierre";
+import SiteFooter from "@/components/SiteFooter";
+import BarraWhatsApp from "@/components/BarraWhatsApp";
+import JsonLd from "@/components/JsonLd";
+import { faqPage } from "@/lib/jsonld";
+import { AREAS_PORTADA, FAQS_HOME } from "@/content/areas";
+import { SITE } from "@/lib/site";
+import imgPortada from "@/assets/img/themis.jpg";
 import styles from "./page.module.css";
-import { Montserrat } from "next/font/google";
-import Contact from "@/components/Contact";
-import Header from "@/components/Header";
-import Resenias from "@/components/Clientes";
-import Contacto from "@/components/Formulario";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import { Analytics } from "@vercel/analytics/next"
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: "500",
-});
+export const metadata = {
+  alternates: { canonical: "/" },
+};
 
-
+const PASOS = [
+  { titulo: "Nos contás qué pasó.", texto: "Por WhatsApp o con el formulario, en pocas líneas." },
+  { titulo: "Juan Cruz Zucco lee tu caso", texto: "y te responde él mismo." },
+  { titulo: "Acuerdan cómo seguir.", texto: `Si hace falta, una reunión en el estudio de ${SITE.address.street}.` },
+];
 
 export default function HomePage() {
   return (
     <>
-      <Navbar />
-      <Header />
-      <About />
-      <Resenias />
-      <Contact />
-      <br />
-      <Contacto />
-      <Footer />
-      <Analytics/>
+      <SiteHeader />
+      <main id="contenido">
+        <JsonLd data={faqPage(FAQS_HOME, "/")} />
+        {/* Portada: Themis a la izquierda, título sobre el fondo claro de la foto */}
+        <section className={styles.portada} aria-labelledby="titulo">
+          <div className={styles.portadaMarco}>
+            <Image
+              className={styles.portadaFoto}
+              src={imgPortada}
+              alt="Estatua de Themis, la justicia, con la balanza en alto"
+              fill
+              sizes="100vw"
+              quality={85}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+          <div className={`contenedor ${styles.portadaTexto}`}>
+            <div className={styles.portadaBloque}>
+              <h1 id="titulo">Abogado en Chajarí</h1>
+              <p className={styles.bajada}>
+                Laboral, accidentes, sucesiones, salud y ciudadanía. Hablás directo con {SITE.lawyer}.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Ingreso: qué le pasó a la persona */}
+        <section className={styles.ingreso} aria-label="Elegí el tema de tu consulta">
+          <div className="contenedor">
+            <Intake />
+          </div>
+        </section>
+
+        {/* Áreas de práctica */}
+        <section id="areas" className={styles.seccion} aria-labelledby="areas-titulo">
+          <div className="contenedor">
+            <h2 id="areas-titulo">¿Qué te pasó?</h2>
+            <ul className={styles.areas}>
+              {AREAS_PORTADA.map((a) => (
+                <li key={a.href}>
+                  <a href={a.href} className={styles.area}>
+                    <span className={styles.areaNombre}>{a.name}</span>
+                    <span className={styles.areaProblema}>{a.problem}</span>
+                    <LuChevronRight className={styles.chevron} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Cómo empezamos */}
+        <section className={`${styles.seccion} ${styles.seccionGris}`} aria-labelledby="pasos-titulo">
+          <div className="contenedor">
+            <h2 id="pasos-titulo">Cómo empezamos</h2>
+            <ol className={styles.pasos}>
+              {PASOS.map((p, i) => (
+                <li key={p.titulo} className={styles.paso}>
+                  <span className={styles.pasoNumero} aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <p>
+                    <strong>{p.titulo}</strong> {p.texto}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Quién te atiende */}
+        <section id="estudio" className={styles.seccion} aria-labelledby="estudio-titulo">
+          <div className={`contenedor ${styles.estudio}`}>
+            <div className={styles.estudioTexto}>
+              <Image className={styles.logoEstudio} src="/marca/logo-verde.webp" alt="" width={56} height={56} />
+              <h2 id="estudio-titulo">Quién te atiende</h2>
+              <p>
+                {SITE.lawyer} es abogado, egresado de la Universidad de Buenos Aires (UBA). Atiende personalmente en
+                su estudio de Chajarí y, en la Ciudad de Buenos Aires, a través de un estudio asociado.
+              </p>
+              <a className={styles.linkedin} href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                <FaLinkedin aria-hidden="true" />
+                Ver perfil en LinkedIn
+              </a>
+            </div>
+            <dl className={styles.ficha}>
+                {SITE.matriculas.map((m) => (
+                  <div key={m.label} className={styles.fichaCampo}>
+                    <dt className="etiqueta">{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+                <div className={styles.fichaCampo}>
+                  <dt className="etiqueta">Estudio</dt>
+                  <dd>
+                    <a href={SITE.maps} target="_blank" rel="noopener noreferrer">
+                      {SITE.address.street}, {SITE.address.city}, {SITE.address.region}
+                    </a>
+                  </dd>
+                </div>
+                <div className={styles.fichaCampo}>
+                  <dt className="etiqueta">Horario</dt>
+                  <dd>{SITE.hours}</dd>
+                </div>
+            </dl>
+          </div>
+        </section>
+
+        {/* Preguntas frecuentes */}
+        <section id="preguntas" className={`${styles.seccion} ${styles.seccionGris}`} aria-labelledby="preguntas-titulo">
+          <div className="contenedor">
+            <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+            <div className={styles.faqs}>
+              {FAQS_HOME.map((f) => (
+                <div key={f.q} className={styles.faq}>
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Formulario />
+        <Cierre />
+      </main>
+      <SiteFooter />
+      <BarraWhatsApp />
     </>
   );
 }

@@ -1,0 +1,55 @@
+.cierre {
+  padding-block: var(--e-6) var(--e-8);
+}
+
+/* Tarjeta verde redondeada dentro del contenedor */
+.interior {
+  display: grid;
+  gap: var(--e-5);
+  padding: var(--e-6) var(--e-5);
+  border-radius: var(--r-bloque);
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+}
+
+.interior h2 {
+  color: var(--papel);
+  margin-block-end: var(--e-2);
+}
+
+.interior p {
+  font-size: 1.125rem;
+  color: var(--linea-suave);
+}
+
+.acciones {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.llamar {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--papel);
+}
+
+@media (hover: hover) {
+  .llamar:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+}
+
+.interior :focus-visible {
+  outline-color: var(--papel);
+}
+
+@media (min-width: 48rem) {
+  .interior {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: var(--e-7);
+  }
+
+  .acciones {
+    grid-auto-flow: column;
+  }
+}

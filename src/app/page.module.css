@@ -1,119 +1,367 @@
-.main {
+/* Portada. Base 320 px y luego min-width. */
 
-    padding-bottom: 3rem;
+/* Portada. Celular: foto arriba y texto abajo sobre blanco.
+   Escritorio: la foto ocupa todo el ancho y el texto va a la derecha, sobre el fondo claro de la imagen. */
+.portada {
+  position: relative;
+  isolation: isolate;
+  background: var(--papel);
 }
 
-/* ===== Banner Hero ===== */
-.bannerWrapper {
-    position: relative;
-    width: 100%;
-    height: 100dvh;
-    /* ocupa toda la altura de la pantalla */
-    overflow: hidden;
+.portadaMarco {
+  position: relative;
+  block-size: clamp(12.5rem, 58vw, 26rem);
+  overflow: hidden;
+  background: #c6bcab;
 }
 
-.bannerImg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+.portadaFoto {
+  object-fit: cover;
+  object-position: 0% 35%;
 }
 
-.bannerOverlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.55);
-    /* overlay oscuro */
-    z-index: 1;
+.portadaTexto {
+  padding-block: var(--e-5) 0;
 }
 
-.bannerContent {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: #fff;
-    z-index: 2;
-    width: 100%;
-    padding: 0 1.5rem;
+.portadaBloque {
+  display: grid;
+  gap: var(--e-3);
 }
 
-/* Texto dentro del banner */
-.title {
-    color: #fff;
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    width: 100%;
+.bajada {
+  max-inline-size: 36ch;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
 }
 
-.subtitle {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: #fff;
-    width: 100%;
-    margin: 0 auto;
-    max-width: 900px;
+/* Entrada suave: el texto sube apenas. La foto no se anima: es el LCP. */
+@media (prefers-reduced-motion: no-preference) {
+  .portadaBloque {
+    animation: subir 700ms var(--ease-out) both;
+  }
 }
 
-/* ===== Secciones ===== */
-.sectionTitle {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #609162;
-    margin-bottom: 0.5rem;
+@keyframes subir {
+  from {
+    opacity: 0.35;
+    transform: translateY(12px);
+  }
 }
 
-/* ===== CTA ===== */
-.cta {
-    background-color: #609162;
-    padding: 2rem;
-    color: #fff;
-    text-align: center;
-    height: 60vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+@media (min-width: 72rem) {
+  .portada {
+    display: grid;
     align-items: center;
-    gap: 1em;
+    min-block-size: clamp(30rem, 72svh, 44rem);
+    background: #c6bcab;
+  }
+
+  .portadaMarco {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    block-size: auto;
+  }
+
+  .portadaFoto {
+    object-position: 0% 30%;
+  }
+
+  /* Velo claro a la derecha: asegura el contraste del texto sobre la foto */
+  .portadaMarco::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 40%, rgb(214 206 192 / 0.55) 62%, rgb(214 206 192 / 0.7) 100%);
+  }
+
+  .portadaTexto {
+    display: grid;
+    justify-items: end;
+    padding-block: var(--e-8);
+  }
+
+  .portadaBloque {
+    inline-size: min(100%, 27rem);
+  }
+
+  .bajada {
+    color: var(--texto);
+  }
 }
 
-.cta h3 {
-    font-weight: 700;
-    margin-bottom: 1rem;
+.ingreso {
+  padding-block: var(--e-6) var(--e-7);
 }
 
-.cta p {
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
+/* Secciones */
+.seccion {
+  padding-block: var(--e-8);
 }
 
-/* ===== Botón WhatsApp ===== */
-.whatsBtn {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    background-color: #25d366;
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: background-color 0.3s ease;
-    justify-content: center;
-    min-width: 12em;
-
+.seccionGris {
+  background: var(--gris-1);
 }
 
-.whatsBtn:hover {
-    background-color: #1ebe5d;
+.seccion h2 {
+  margin-block-end: var(--e-5);
 }
 
-.whatsIcon {
-    width: 32px;
-    height: 32px;
+/* Áreas: lista agrupada con chevrón, como Ajustes */
+.areas {
+  list-style: none;
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-tarjeta);
+  background: var(--linea);
+  overflow: hidden;
+}
+
+.areas li {
+  display: grid;
+}
+
+.area {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--e-1) var(--e-4);
+  padding: var(--e-4) var(--e-5);
+  color: var(--texto);
+  text-decoration: none;
+  background: var(--papel);
+  transition: background-color var(--t-rapido) var(--ease-out);
+}
+
+.areaNombre {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--tinta-fuerte);
+}
+
+.areaProblema {
+  grid-column: 1;
+  font-size: var(--t-chico);
+  color: var(--texto-2);
+}
+
+.chevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--texto-2);
+  transition: transform var(--t-medio) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .area:hover {
+    background: var(--gris-1);
+  }
+
+  .area:hover .chevron {
+    transform: translateX(3px);
+  }
+}
+
+.area:active {
+  background: var(--gris-2);
+}
+
+/* Pasos */
+.pasos {
+  list-style: none;
+  display: grid;
+  gap: var(--e-3);
+}
+
+.paso {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--e-4);
+  padding: var(--e-5);
+  border-radius: var(--r-tarjeta);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+.pasoNumero {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  background: var(--fondo-suave);
+  font-weight: 700;
+  color: var(--tinta-fuerte);
+  font-variant-numeric: tabular-nums;
+}
+
+.paso p {
+  padding-block-start: var(--e-1);
+}
+
+/* Quién te atiende */
+.estudio {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.estudioTexto {
+  display: grid;
+  gap: var(--e-4);
+  align-content: start;
+  max-inline-size: var(--medida);
+}
+
+.estudioTexto h2 {
+  margin-block-end: 0;
+}
+
+.estudioTexto p {
+  color: var(--texto-2);
+  font-size: 1.125rem;
+}
+
+.logoEstudio {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+.linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-block-size: var(--tap);
+  font-weight: 600;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.linkedin svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* Ficha: lista agrupada con rótulo a la izquierda */
+.ficha {
+  margin: 0;
+  padding-inline: var(--e-5);
+  border-radius: var(--r-tarjeta);
+  background: var(--gris-1);
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+.fichaCampo {
+  display: grid;
+  gap: var(--e-1);
+  padding-block: var(--e-4);
+}
+
+.fichaCampo + .fichaCampo {
+  border-block-start: 1px solid var(--linea);
+}
+
+.fichaCampo dt {
+  font-size: 0.8125rem;
+}
+
+.fichaCampo dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Preguntas */
+.faqs {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.faq {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-5);
+  border-radius: var(--r-tarjeta);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+.faq p {
+  color: var(--texto-2);
+}
+
+@media (min-width: 40rem) {
+  .pasos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .paso {
+    grid-template-columns: 1fr;
+  }
+
+  .fichaCampo {
+    grid-template-columns: 11rem 1fr;
+    align-items: baseline;
+    gap: var(--e-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .bajada {
+    font-size: 1.375rem;
+  }
+
+  .ingreso {
+    padding-block: var(--e-7) var(--e-8);
+  }
+
+  .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estudio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--e-8);
+    align-items: start;
+  }
+
+  .faqs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-4);
+  }
+
+  .seccion {
+    padding-block: var(--e-9);
+  }
+}
+
+/* La lista recorta el desborde: el foco se dibuja hacia adentro. */
+.area:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-tarjeta);
+}
+
+/* Las secciones aparecen al entrar en pantalla. Solo si el navegador lo soporta y sin movimiento reducido;
+   el contenido nunca queda oculto: arranca visible y apenas desplazado. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .seccion > :global(.contenedor) {
+      animation: aparecer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0.25;
+    transform: translateY(28px);
+  }
 }
