@@ -24,9 +24,10 @@ export const metadata = {
   authors: [{ name: SITE.lawyer, url: SITE.linkedin }],
   formatDetection: { telephone: true, address: true, email: true },
   icons: {
+    // SVG con verde oscuro en modo claro y verde claro en modo oscuro; .ico de respaldo.
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon1.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },

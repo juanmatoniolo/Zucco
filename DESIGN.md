@@ -71,4 +71,6 @@ Mismos tokens, sin fotos ni efectos. Solapas con subrayado verde, tarjetas de me
 
 ## Íconos
 
-Logo blanco sobre fondo oscuro #202124, cuadrado: favicon (16, 32 y 48 px), pestaña (96 px), Apple (180 px) y PWA (192 y 512 px, más versión maskable con margen). La imagen para compartir en redes sigue en verde.
+- Pestaña del navegador: logo verde sin fondo. `icon.svg` cambia según el modo del navegador: #2e6b3c en claro y #7cbf80 en oscuro. `favicon.ico` (16, 32, 48) e `icon1.png` de respaldo en #609162.
+- Apple (180 px) y PWA (192, 512 y maskable): logo blanco sobre #202124. iOS y Android rellenan de negro los íconos transparentes, por eso estos llevan fondo.
+- La imagen para compartir en redes sigue en verde.
