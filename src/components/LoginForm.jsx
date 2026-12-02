@@ -1,52 +1,63 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import styles from '@/app/adm/adm.module.css';
 
-export default function LoginForm({ onLogin }) {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+export default function LoginForm({ aviso }) {
     const [error, setError] = useState('');
+    const [enviando, setEnviando] = useState(false);
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
-
-        const adminUser = process.env.NEXT_PUBLIC_ADMIN_USER;
-        const adminPass = process.env.NEXT_PUBLIC_ADMIN_PASS;
-
-        if (email === adminUser && password === adminPass) {
-            const userData = { email };
-            localStorage.setItem('adminUser', JSON.stringify(userData));
-            onLogin(userData); // ✅ pasamos al padre
-        } else {
-            setError('❌ Credenciales inválidas');
+        const form = new FormData(e.currentTarget);
+        setEnviando(true);
+        setError('');
+        try {
+            await signInWithEmailAndPassword(auth, String(form.get('email')), String(form.get('password')));
+        } catch (err) {
+            // Mensaje único: no revela si la cuenta existe.
+            setError(
+                err?.code === 'auth/too-many-requests'
+                    ? 'Demasiados intentos. Esperá unos minutos y probá de nuevo.'
+                    : 'Email o contraseña incorrectos. Revisalos y probá de nuevo.'
+            );
+        } finally {
+            setEnviando(false);
         }
     };
 
     return (
-        <div className="container my-5">
-            <form onSubmit={handleLogin} className="card p-4 shadow">
-                <h2 className="text-success mb-3">Iniciar sesión</h2>
-                <input
-                    type="email"
-                    className="form-control mb-2"
-                    placeholder="Usuario"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    className="form-control mb-2"
-                    placeholder="Contraseña"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
-                <button type="submit" className="btn btn-success w-100">
-                    Acceder
+        <main className={styles.login}>
+            <form onSubmit={handleLogin} className={styles.loginForm}>
+                <Image src="/marca/logo-verde.webp" alt="" width={56} height={56} />
+                <h1 className={styles.titulo}>Panel de consultas</h1>
+                <div className={styles.campo}>
+                    <label htmlFor="email" className="etiqueta">
+                        Email
+                    </label>
+                    <input id="email" name="email" type="email" autoComplete="username" className={styles.control} required />
+                </div>
+                <div className={styles.campo}>
+                    <label htmlFor="password" className="etiqueta">
+                        Contraseña
+                    </label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autoComplete="current-password"
+                        className={styles.control}
+                        required
+                    />
+                </div>
+                <button type="submit" className={styles.botonPrincipal} disabled={enviando}>
+                    {enviando ? 'Ingresando...' : 'Ingresar'}
                 </button>
-                {error && <div className="alert alert-danger mt-2">{error}</div>}
+                <div aria-live="polite">{(error || aviso) && <p className={styles.aviso}>{error || aviso}</p>}</div>
             </form>
-        </div>
+        </main>
     );
 }

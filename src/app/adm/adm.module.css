@@ -1,0 +1,245 @@
+/* Panel (Operate): mismos tokens, sin recursos de la portada. Pensado para el celular. */
+
+.panel {
+  inline-size: min(100% - 2rem, 48rem);
+  margin-inline: auto;
+  padding-block: var(--e-4) var(--e-8);
+}
+
+.estado,
+.vacio {
+  padding: var(--e-5) var(--e-4);
+  color: var(--texto-2);
+}
+
+.vacio {
+  background: var(--gris-1);
+  border-radius: var(--r-tarjeta);
+}
+
+.aviso {
+  padding: var(--e-3) var(--e-4);
+  border: 2px solid var(--tinta-fuerte);
+  border-radius: var(--r-tarjeta);
+  font-weight: 700;
+}
+
+/* Barra superior y solapas */
+.barra {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: var(--papel);
+  border-block-end: 1px solid var(--linea);
+  margin-block-end: var(--e-4);
+}
+
+.barraFila {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding-block: var(--e-3);
+}
+
+.titulo {
+  margin-inline-end: auto;
+  font-size: 1.5rem;
+}
+
+.solapas {
+  display: flex;
+}
+
+.solapa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-block-size: var(--tap);
+  padding-inline: var(--e-4);
+  background: none;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  font-weight: 600;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.solapa[aria-selected="true"] {
+  color: var(--tinta-fuerte);
+  border-block-end-color: var(--tinta-fuerte);
+}
+
+.contador {
+  min-inline-size: 1.5rem;
+  padding: 0 var(--e-2);
+  border-radius: 999px;
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Lista de mensajes */
+.lista {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.mensaje {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-tarjeta);
+}
+
+.mensajeCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.mensajeNombre {
+  font-size: 1.25rem;
+}
+
+.mensajeFecha {
+  font-size: 0.8125rem;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mensajeTexto {
+  white-space: pre-wrap;
+}
+
+.mensajeDatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-5);
+  margin: 0;
+  font-size: var(--t-chico);
+}
+
+.mensajeDatos dt {
+  color: var(--texto-2);
+  font-size: 0.8125rem;
+}
+
+.mensajeDatos dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+/* Botones del panel */
+.botonPrincipal,
+.botonSecundario,
+.botonWa,
+.botonPeligro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-block-size: var(--tap);
+  padding-inline: var(--e-4);
+  border: 2px solid transparent;
+  border-radius: var(--r-boton);
+  font-weight: 700;
+  font-size: var(--t-chico);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botonPrincipal {
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+}
+
+.botonPrincipal[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.botonSecundario {
+  background: var(--papel);
+  color: var(--tinta-fuerte);
+  border-color: var(--tinta-fuerte);
+}
+
+.botonWa {
+  background: var(--whatsapp);
+  color: var(--texto);
+}
+
+.botonPeligro {
+  background: var(--papel);
+  color: var(--texto);
+  border-color: var(--texto);
+}
+
+@media (hover: hover) {
+  .botonSecundario:hover,
+  .botonPeligro:hover {
+    background: var(--fondo-suave);
+  }
+}
+
+.dialogo {
+  inline-size: min(100% - 2rem, 28rem);
+  padding: var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-tarjeta);
+  display: none;
+  gap: var(--e-4);
+}
+
+.dialogo[open] {
+  display: grid;
+}
+
+.dialogo::backdrop {
+  background: rgb(32 33 36 / 0.5);
+}
+
+/* Login */
+.login {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: var(--e-4);
+}
+
+.loginForm {
+  display: grid;
+  gap: var(--e-4);
+  inline-size: min(100%, 24rem);
+  padding: var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-tarjeta);
+}
+
+.campo {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.control {
+  min-block-size: var(--tap);
+  padding: var(--e-2) var(--e-3);
+  border: 1.5px solid var(--marca);
+  border-radius: var(--r-campo);
+  background: var(--papel);
+}
+
+.control:focus-visible {
+  outline: 3px solid var(--tinta-fuerte);
+  outline-offset: 1px;
+}

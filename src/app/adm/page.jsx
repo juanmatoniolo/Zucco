@@ -1,96 +1,77 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import LoginForm from '@/components/LoginForm'; // ✅ ya está en components
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { ref, get, update, remove } from 'firebase/database';
+import { auth, db } from '@/lib/firebase';
+import LoginForm from '@/components/LoginForm';
 import AdminNavbar from './AdminNavbar';
 import MensajeCard from './MensajeCard';
+import styles from './adm.module.css';
 
+// Las reglas de la base deciden quién lee: este componente solo muestra lo que la base permite.
 export default function AdminPage() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(undefined); // undefined = comprobando sesión
   const [mensajes, setMensajes] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [aviso, setAviso] = useState('');
   const [activeTab, setActiveTab] = useState('noLeidos');
 
-  // 🔹 Restaurar sesión
-  useEffect(() => {
-    const savedUser = localStorage.getItem('adminUser');
-    if (savedUser) setUser(JSON.parse(savedUser));
-  }, []);
-
-  const handleLogout = () => {
-    setUser(null);
-    localStorage.removeItem('adminUser');
-  };
-
-  // 🔹 Fetch mensajes
-  useEffect(() => {
-    if (!user) return;
-
-    const fetchMensajes = async () => {
-      setLoading(true);
-      try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL}/contactos.json`
-        );
-        const data = await res.json();
-        if (data) {
-          const mensajesArray = Object.entries(data).map(([id, value]) => ({
-            id,
-            ...value,
-          }));
-          setMensajes(mensajesArray.reverse());
-        } else {
+  useEffect(
+    () =>
+      onAuthStateChanged(auth, async (u) => {
+        setUser(u);
+        if (!u) {
           setMensajes([]);
+          return;
         }
-      } catch (err) {
-        console.error('Error al traer mensajes:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
+        setLoading(true);
+        try {
+          const snap = await get(ref(db, 'contactos'));
+          const data = snap.val() || {};
+          setMensajes(Object.entries(data).map(([id, value]) => ({ id, ...value })).reverse());
+        } catch (err) {
+          if (err?.message?.includes('Permission denied')) {
+            setAviso('Esta cuenta no tiene acceso al panel.');
+            await signOut(auth);
+          } else {
+            setAviso('No se pudieron cargar los mensajes.');
+          }
+        } finally {
+          setLoading(false);
+        }
+      }),
+    []
+  );
 
-    fetchMensajes();
-  }, [user]);
+  const handleLogout = () => signOut(auth);
 
-  // 🔹 Marcar leído
   const marcarLeido = async (id) => {
     try {
-      await fetch(
-        `${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL}/contactos/${id}.json`,
-        {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ leido: 1 }),
-        }
-      );
-      setMensajes((prev) =>
-        prev.map((msg) => (msg.id === id ? { ...msg, leido: 1 } : msg))
-      );
-    } catch (err) {
-      console.error('Error al marcar como leído:', err);
+      await update(ref(db, `contactos/${id}`), { leido: 1 });
+      setMensajes((prev) => prev.map((msg) => (msg.id === id ? { ...msg, leido: 1 } : msg)));
+    } catch {
+      setAviso('No se pudo marcar como leído.');
     }
   };
 
-  // 🔹 Eliminar mensaje leído
   const eliminarMensaje = async (id) => {
     try {
-      await fetch(
-        `${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL}/contactos/${id}.json`,
-        { method: 'DELETE' }
-      );
+      await remove(ref(db, `contactos/${id}`));
       setMensajes((prev) => prev.filter((msg) => msg.id !== id));
-    } catch (err) {
-      console.error('Error al eliminar mensaje:', err);
+    } catch {
+      setAviso('No se pudo eliminar el mensaje.');
     }
   };
 
-  if (!user) return <LoginForm onLogin={setUser} />;
+  if (user === undefined) return <p className={styles.estado}>Comprobando sesión...</p>;
+  if (!user) return <LoginForm aviso={aviso} />;
 
   const noLeidos = mensajes.filter((m) => m.leido === 0);
   const leidos = mensajes.filter((m) => m.leido === 1);
 
   return (
-    <div className="container my-4">
+    <main className={styles.panel}>
       <AdminNavbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -98,30 +79,26 @@ export default function AdminPage() {
         onLogout={handleLogout}
       />
 
-      {loading && <p>Cargando mensajes...</p>}
+      <div id="panel-mensajes" role="tabpanel" aria-labelledby={`solapa-${activeTab}`}className={styles.lista}>
+        {loading && <p className={styles.estado}>Cargando mensajes...</p>}
+        {aviso && (
+          <p className={styles.aviso} role="status">
+            {aviso}
+          </p>
+        )}
 
-      {/* Mostrar mensajes según tab */}
-      {activeTab === 'noLeidos' ? (
-        <>
-          {noLeidos.length === 0 ? (
-            <div className="alert alert-info">No hay mensajes nuevos.</div>
+        {activeTab === 'noLeidos' ? (
+          noLeidos.length === 0 && !loading ? (
+            <p className={styles.vacio}>No hay mensajes nuevos. Las consultas del formulario aparecen acá.</p>
           ) : (
-            noLeidos.map((msg) => (
-              <MensajeCard key={msg.id} msg={msg} onMarkRead={marcarLeido} />
-            ))
-          )}
-        </>
-      ) : (
-        <>
-          {leidos.length === 0 ? (
-            <div className="alert alert-secondary">No hay mensajes leídos aún.</div>
-          ) : (
-            leidos.map((msg) => (
-              <MensajeCard key={msg.id} msg={msg} onDelete={eliminarMensaje} />
-            ))
-          )}
-        </>
-      )}
-    </div>
+            noLeidos.map((msg) => <MensajeCard key={msg.id} msg={msg} onMarkRead={marcarLeido} />)
+          )
+        ) : leidos.length === 0 && !loading ? (
+          <p className={styles.vacio}>No hay mensajes leídos. Cuando marques uno como leído, va a aparecer acá.</p>
+        ) : (
+          leidos.map((msg) => <MensajeCard key={msg.id} msg={msg} onDelete={eliminarMensaje} />)
+        )}
+      </div>
+    </main>
   );
 }

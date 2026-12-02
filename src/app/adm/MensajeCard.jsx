@@ -1,110 +1,88 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { LuMail } from 'react-icons/lu';
+import styles from './adm.module.css';
+
+const fecha = (iso) =>
+    new Date(iso).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Argentina/Buenos_Aires' });
 
 export default function MensajeCard({ msg, onMarkRead, onDelete }) {
-    const [showModal, setShowModal] = useState(false);
+    const dialogo = useRef(null);
+    const telefono = String(msg.telefono || '').replace(/[^0-9]/g, '');
 
-    const whatsappURL = `https://wa.me/${msg.telefono.replace(
-        /[^0-9]/g,
-        ''
-    )}?text=${encodeURIComponent(
+    const whatsappURL = `https://wa.me/${telefono}?text=${encodeURIComponent(
         `Hola ${msg.nombre}, recibimos esta consulta tuya: "${msg.mensaje}"`
     )}`;
 
-    const mailtoURL = `mailto:${msg.email}?subject=${encodeURIComponent(
-        'Respuesta a tu consulta'
-    )}&body=${encodeURIComponent(
-        `Hola ${msg.nombre},\n\nRecibimos esta consulta tuya: "${msg.mensaje}"\n\nSaludos,\nEstudio Jurídico Juan Cruz Zucco`
-    )}`;
-
-    const handleConfirmDelete = () => {
-        onDelete(msg.id);
-        setShowModal(false);
-    };
+    const mailtoURL = msg.email
+        ? `mailto:${msg.email}?subject=${encodeURIComponent('Respuesta a tu consulta')}&body=${encodeURIComponent(
+              `Hola ${msg.nombre},\n\nRecibimos esta consulta tuya: "${msg.mensaje}"\n\nSaludos,\nEstudio Jurídico Juan Cruz Zucco`
+          )}`
+        : null;
 
     return (
-        <>
-            {/* Tarjeta del mensaje */}
-            <div className="list-group-item mb-3 shadow-sm rounded p-3">
-                <h5>{msg.nombre}</h5>
-                <p>{msg.mensaje}</p>
-                <small className="text-muted d-block mb-2">
-                    📧 {msg.email} | 📱 {msg.telefono} <br />
-                    🗓️ {new Date(msg.fecha).toLocaleString()}
-                </small>
-
-                <div className="d-flex gap-2">
-                    <a
-                        href={whatsappURL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-success btn-sm"
-                    >
-                        📱 WhatsApp
-                    </a>
-                    <a href={mailtoURL} className="btn btn-primary btn-sm">
-                        📧 Email
-                    </a>
-                    {msg.leido === 0 && (
-                        <button
-                            onClick={() => onMarkRead(msg.id)}
-                            className="btn btn-outline-success btn-sm"
-                        >
-                            ✅ Marcar leído
-                        </button>
-                    )}
-                    {msg.leido === 1 && (
-                        <button
-                            onClick={() => setShowModal(true)}
-                            className="btn btn-outline-danger btn-sm"
-                        >
-                            🗑 Eliminar
-                        </button>
-                    )}
+        <article className={styles.mensaje}>
+            <header className={styles.mensajeCabecera}>
+                <h2 className={styles.mensajeNombre}>{msg.nombre}</h2>
+                <time dateTime={msg.fecha} className={styles.mensajeFecha}>
+                    {fecha(msg.fecha)}
+                </time>
+            </header>
+            <p className={styles.mensajeTexto}>{msg.mensaje}</p>
+            <dl className={styles.mensajeDatos}>
+                <div>
+                    <dt>Teléfono</dt>
+                    <dd>{msg.telefono}</dd>
                 </div>
+                {msg.email && (
+                    <div>
+                        <dt>Email</dt>
+                        <dd>{msg.email}</dd>
+                    </div>
+                )}
+            </dl>
+
+            <div className={styles.acciones}>
+                {telefono && (
+                    <a href={whatsappURL} target="_blank" rel="noopener noreferrer" className={styles.botonWa}>
+                        <FaWhatsapp aria-hidden="true" /> Responder por WhatsApp
+                    </a>
+                )}
+                {mailtoURL && (
+                    <a href={mailtoURL} className={styles.botonSecundario}>
+                        <LuMail aria-hidden="true" /> Responder por email
+                    </a>
+                )}
+                {onMarkRead && (
+                    <button type="button" onClick={() => onMarkRead(msg.id)} className={styles.botonSecundario}>
+                        Marcar como leído
+                    </button>
+                )}
+                {onDelete && (
+                    <button type="button" onClick={() => dialogo.current?.showModal()} className={styles.botonPeligro}>
+                        Eliminar
+                    </button>
+                )}
             </div>
 
-            {/* Modal de confirmación */}
-            {showModal && (
-                <div className="modal fade show d-block" tabIndex="-1" role="dialog">
-                    <div className="modal-dialog modal-dialog-centered" role="document">
-                        <div className="modal-content shadow">
-                            <div className="modal-header">
-                                <h5 className="modal-title">Confirmar eliminación</h5>
-                                <button
-                                    type="button"
-                                    className="btn-close"
-                                    onClick={() => setShowModal(false)}
-                                ></button>
-                            </div>
-                            <div className="modal-body">
-                                <p>
-                                    ¿Seguro que deseas eliminar el mensaje de <strong>{msg.nombre}</strong>?
-                                </p>
-                            </div>
-                            <div className="modal-footer">
-                                <button
-                                    type="button"
-                                    className="btn btn-secondary"
-                                    onClick={() => setShowModal(false)}
-                                >
-                                    Cancelar
-                                </button>
-                                <button
-                                    type="button"
-                                    className="btn btn-danger"
-                                    onClick={handleConfirmDelete}
-                                >
-                                    Sí, eliminar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            {onDelete && (
+                <dialog ref={dialogo} className={styles.dialogo} aria-labelledby={`borrar-${msg.id}`}>
+                    <h2 id={`borrar-${msg.id}`} className={styles.mensajeNombre}>
+                        ¿Eliminar el mensaje de {msg.nombre}?
+                    </h2>
+                    <p>Se borra de la base y no se puede recuperar.</p>
+                    <form method="dialog" className={styles.acciones}>
+                        <button type="submit" className={styles.botonSecundario}>
+                            Conservar
+                        </button>
+                        <button type="button" className={styles.botonPeligro} onClick={() => onDelete(msg.id)}>
+                            Eliminar mensaje
+                        </button>
+                    </form>
+                </dialog>
             )}
-            {/* Fondo oscuro del modal */}
-            {showModal && <div className="modal-backdrop fade show"></div>}
-        </>
+        </article>
     );
 }

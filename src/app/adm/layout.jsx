@@ -1,17 +1,8 @@
-import "./admin.css";
-
-
 export const metadata = {
-    title: "Estudio Jurídico",
-    description: "Juan CruzZucco",
-    themeColor: "#609162",
-    manifest: "/manifest.json",
+    title: "Panel",
+    robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({ children }) {
-    return (
-        <div className="adminLayout">
-            <div className="content">{children}</div>
-        </div>
-    );
+    return children;
 }
