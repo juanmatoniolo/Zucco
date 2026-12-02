@@ -67,6 +67,15 @@ Mensajes precargados de WhatsApp (sin datos personales):
 - Sin opción: "Hola, Dr. Zucco. Quiero hacer una consulta."
 - Con opción: "Hola, Dr. Zucco. Quiero hacer una consulta sobre [opción]."
 
+### Introducción (debajo de la portada)
+**h2:** Estudio jurídico en Chajarí
+El Estudio Jurídico Juan Cruz Zucco asesora y representa a personas de Chajarí y la zona en problemas laborales, accidentes, sucesiones, salud y ciudadanía. Cada consulta la atiende el propio abogado.
+- **Qué es:** Un estudio a cargo del abogado Juan Cruz Zucco, egresado de la UBA, con matrícula en Entre Ríos, la Ciudad de Buenos Aires y el fuero federal.
+- **Qué hace:** Asesora, reclama y representa en juicio: derecho laboral, accidentes de trabajo y de tránsito, sucesiones, amparos de salud y ciudadanía argentina.
+- **Dónde atiende:** Mitre 1291, Chajarí, Entre Ríos. Lunes a viernes, de 8 a 12 y de 16 a 19. En la Ciudad de Buenos Aires, a través de un estudio asociado. Enlace: Cómo llegar.
+
+Orden de la portada: portada con Themis > introducción > ¿Qué te pasó? > Mi consulta es por > Cómo empezamos > Quién te atiende > Preguntas frecuentes > Escribinos > cierre.
+
 ### Áreas de práctica
 **h2:** ¿Qué te pasó?
 
@@ -105,11 +114,9 @@ Bloque oculto hasta tener reseñas reales verificables. Mientras tanto, nada.
 ### Preguntas frecuentes
 **h2:** Preguntas frecuentes
 
-**¿Con quién hablo cuando escribo?**
-Con Juan Cruz Zucco. Él lee cada consulta que llega por WhatsApp o por el formulario y te responde personalmente, sin intermediarios. Si tu caso necesita una reunión, la coordinan directamente con él.
-
 **¿Dónde atienden?**
 En el estudio de Mitre 1291, Chajarí, Entre Ríos, de lunes a viernes de 8 a 12 y de 16 a 19. En la Ciudad de Buenos Aires se atiende a través de un estudio asociado. La primera consulta puede empezar por WhatsApp desde cualquier lugar.
+Botón: **Ver ubicación en Google Maps**
 
 **¿Pueden llevar casos fuera de Entre Ríos?**
 Juan Cruz Zucco tiene matrícula en Entre Ríos, en la Ciudad de Buenos Aires y en el fuero federal. Contanos dónde ocurrió tu caso y te decimos si podemos tomarlo y cómo. `[VALIDAR]`

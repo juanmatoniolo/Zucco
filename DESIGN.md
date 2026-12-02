@@ -44,8 +44,8 @@ Texto blanco solo sobre `--tinta-fuerte` o sobre la foto de portada con su degra
 - **Lista agrupada:** tarjeta gris con filas separadas por línea; chevrón a la derecha cuando la fila navega.
 - **Botones:** principal verde, WhatsApp verde claro con texto oscuro, secundario gris con texto verde. Escala 0,97 al presionar.
 - **Campos:** relleno gris, borde `--marca`, foco blanco con borde verde y halo `--linea-suave`.
-- **Portada:** foto de Themis. Celular y tablet: foto arriba (alto acotado) y texto abajo sobre blanco. Desde 1152 px: foto a todo el ancho y texto oscuro a la derecha, sobre el fondo claro de la imagen y un velo suave.
-- **Ícono de área:** mosaico verde de 64 px, radio 18, ícono blanco, sobre el h1 de cada página de servicio.
+- **Portada:** foto de Themis. Celular y tablet: foto arriba (alto acotado al 55 % de la pantalla, para el celular horizontal) y texto abajo sobre blanco. Desde 1152 px: foto a todo el ancho y texto oscuro a la derecha, sobre el fondo claro de la imagen y un velo suave.
+- **Ícono de área:** mosaico verde (44 a 64 px según el ancho), radio 16, ícono blanco, al costado del h1 de cada página de servicio y alineado con su primera línea.
 - **Cierre:** tarjeta verde redondeada (28 px) dentro del contenedor.
 
 ## Imágenes e íconos

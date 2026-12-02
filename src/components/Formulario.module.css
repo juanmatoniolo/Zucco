@@ -27,6 +27,7 @@
 
 .campo {
   display: grid;
+  align-content: start;
   gap: var(--e-2);
 }
 
@@ -141,12 +142,40 @@ textarea.control {
 
 @media (min-width: 64rem) {
   .seccion {
-    padding-block: var(--e-9);
+    padding-block: var(--e-8);
   }
 
   .interior {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: var(--e-8);
+    align-items: start;
+  }
+
+  /* Formulario compacto en PC: entra en una pantalla */
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--e-4);
+    row-gap: var(--e-3);
+  }
+
+  .campo_email,
+  .campo_mensaje,
+  .aviso,
+  .general {
+    grid-column: 1 / -1;
+  }
+
+  .control {
+    min-block-size: 2.875rem;
+    padding-block: var(--e-2);
+  }
+
+  textarea.control {
+    min-block-size: 6.5rem;
+  }
+
+  .ayuda {
+    font-size: 0.875rem;
   }
 
   .enviar {

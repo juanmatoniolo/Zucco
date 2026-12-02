@@ -63,8 +63,9 @@
 }
 
 .legal a {
-  display: inline-block;
-  padding-block: var(--e-2);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
   color: var(--texto-2);
 }
 

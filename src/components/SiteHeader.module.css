@@ -28,6 +28,7 @@
   gap: var(--e-3);
   min-block-size: var(--tap);
   margin-inline-end: auto;
+  min-inline-size: 0;
   color: var(--texto);
   text-decoration: none;
 }
@@ -44,7 +45,6 @@
   font-size: 1rem;
   letter-spacing: -0.01em;
   line-height: 1.15;
-  white-space: nowrap;
 }
 
 .oficio {

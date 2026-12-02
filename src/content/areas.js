@@ -241,11 +241,8 @@ export const AREAS_PORTADA = [
 
 export const FAQS_HOME = [
   {
-    q: "¿Con quién hablo cuando escribo?",
-    a: "Con Juan Cruz Zucco. Él lee cada consulta que llega por WhatsApp o por el formulario y te responde personalmente, sin intermediarios. Si tu caso necesita una reunión, la coordinan directamente con él.",
-  },
-  {
     q: "¿Dónde atienden?",
+    ubicacion: true,
     a: "En el estudio de Mitre 1291, Chajarí, Entre Ríos, de lunes a viernes de 8 a 12 y de 16 a 19. En la Ciudad de Buenos Aires se atiende a través de un estudio asociado. La primera consulta puede empezar por WhatsApp desde cualquier lugar.",
   },
   {

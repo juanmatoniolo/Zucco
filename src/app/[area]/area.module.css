@@ -9,24 +9,38 @@
 
 .hojaTexto {
   display: grid;
+  min-inline-size: 0;
   gap: var(--e-5);
   align-content: start;
 }
 
+/* Ícono al costado del título, alineado con su primera línea */
+.titulo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-4);
+}
+
+.titulo h1 {
+  min-inline-size: 0;
+}
+
 .icono {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  inline-size: 4rem;
-  block-size: 4rem;
-  border-radius: 18px;
+  inline-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  block-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  margin-block-start: 0.2em;
+  border-radius: 16px;
   background: var(--tinta-fuerte);
   color: var(--papel);
   box-shadow: 0 8px 24px rgb(46 107 60 / 0.22);
 }
 
 .icono svg {
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: 55%;
+  block-size: 55%;
   stroke-width: 1.75;
 }
 
@@ -49,7 +63,9 @@
 .migas a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-block-size: var(--tap);
+  min-inline-size: var(--tap);
   text-decoration: none;
 }
 
@@ -96,7 +112,7 @@
 .casillas li,
 .papeles li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--e-3);
   align-items: start;
   padding-block: var(--e-4);
@@ -143,7 +159,7 @@
 
 .pasos li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--e-4);
   align-items: start;
 }

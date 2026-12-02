@@ -13,9 +13,10 @@
 .leyenda {
   padding: 0;
   margin-block-end: var(--e-4);
-  font-size: var(--t-h3);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: var(--t-h2);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--texto);
 }
 

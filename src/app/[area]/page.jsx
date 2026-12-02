@@ -53,10 +53,12 @@ export default async function AreaPage({ params }) {
               </ol>
             </nav>
 
-            <span className={styles.icono} aria-hidden="true">
-              <area.icon />
-            </span>
-            <h1 id="titulo">{area.h1}</h1>
+            <div className={styles.titulo}>
+              <span className={styles.icono} aria-hidden="true">
+                <area.icon />
+              </span>
+              <h1 id="titulo">{area.h1}</h1>
+            </div>
             <p className={styles.respuesta}>{area.answer}</p>
 
             <div className={styles.acciones}>

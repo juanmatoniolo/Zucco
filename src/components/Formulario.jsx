@@ -88,12 +88,12 @@ export default function Formulario() {
                                 className: styles.control,
                             };
                             return (
-                                <div key={c.name} className={styles.campo} data-error={error ? '' : undefined}>
+                                <div key={c.name} className={`${styles.campo} ${styles['campo_' + c.name]}`} data-error={error ? '' : undefined}>
                                     <label htmlFor={c.name} className="etiqueta">
                                         {c.label}
                                     </label>
                                     {c.multiline ? (
-                                        <textarea rows={5} {...props} />
+                                        <textarea rows={4} {...props} />
                                     ) : (
                                         <input type={c.type} inputMode={c.inputMode} {...props} />
                                     )}

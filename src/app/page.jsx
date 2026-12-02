@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LuChevronRight } from "react-icons/lu";
+import { LuBriefcase, LuChevronRight, LuMapPin, LuScale } from "react-icons/lu";
 import { FaLinkedin } from "react-icons/fa";
 import SiteHeader from "@/components/SiteHeader";
 import Intake from "@/components/Intake";
@@ -54,15 +54,53 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Ingreso: qué le pasó a la persona */}
-        <section className={styles.ingreso} aria-label="Elegí el tema de tu consulta" data-ubicacion="portada">
-          <div className="contenedor">
-            <Intake />
+        {/* Introducción: qué es el estudio, qué hace y dónde atiende */}
+        <section id="intro" className={styles.intro} aria-labelledby="intro-titulo">
+          <div className={`contenedor ${styles.introInterior}`}>
+            <div className={styles.introTexto}>
+              <h2 id="intro-titulo">Estudio jurídico en Chajarí</h2>
+              <p>
+                El {SITE.name} asesora y representa a personas de Chajarí y la zona en problemas laborales,
+                accidentes, sucesiones, salud y ciudadanía. Cada consulta la atiende el propio abogado.
+              </p>
+            </div>
+            <dl className={styles.introDatos}>
+              <div>
+                <dt>
+                  <LuScale aria-hidden="true" /> Qué es
+                </dt>
+                <dd>
+                  Un estudio a cargo del abogado {SITE.lawyer}, egresado de la UBA, con matrícula en Entre Ríos, la
+                  Ciudad de Buenos Aires y el fuero federal.
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <LuBriefcase aria-hidden="true" /> Qué hace
+                </dt>
+                <dd>
+                  Asesora, reclama y representa en juicio: derecho laboral, accidentes de trabajo y de tránsito,
+                  sucesiones, amparos de salud y ciudadanía argentina.
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <LuMapPin aria-hidden="true" /> Dónde atiende
+                </dt>
+                <dd>
+                  {SITE.address.street}, {SITE.address.city}, {SITE.address.region}. {SITE.hours}. En la Ciudad de
+                  Buenos Aires, a través de un estudio asociado.{" "}
+                  <a href={SITE.maps} target="_blank" rel="noopener noreferrer">
+                    Cómo llegar
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </section>
 
         {/* Áreas de práctica */}
-        <section id="areas" className={styles.seccion} aria-labelledby="areas-titulo">
+        <section id="areas" className={`${styles.seccion} ${styles.seccionGris}`} aria-labelledby="areas-titulo">
           <div className="contenedor">
             <h2 id="areas-titulo">¿Qué te pasó?</h2>
             <ul className={styles.areas}>
@@ -76,6 +114,13 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* Ingreso: qué le pasó a la persona */}
+        <section className={styles.ingreso} aria-label="Elegí el tema de tu consulta" data-ubicacion="portada">
+          <div className="contenedor">
+            <Intake />
           </div>
         </section>
 
@@ -145,6 +190,12 @@ export default function HomePage() {
                 <div key={f.q} className={styles.faq}>
                   <h3>{f.q}</h3>
                   <p>{f.a}</p>
+                  {f.ubicacion && (
+                    <a className={`boton boton-secundario ${styles.faqBoton}`} href={SITE.maps} target="_blank" rel="noopener noreferrer">
+                      <LuMapPin aria-hidden="true" />
+                      Ver ubicación en Google Maps
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
