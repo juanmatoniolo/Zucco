@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { ref, get, update, remove } from 'firebase/database';
 import { firebaseAuth, firebaseDb } from '@/lib/firebase';
+import { DB } from '@/lib/site';
 import LoginForm from '@/components/LoginForm';
 import AdminNavbar from './AdminNavbar';
 import MensajeCard from './MensajeCard';
@@ -27,7 +28,7 @@ export default function AdminPage() {
         }
         setLoading(true);
         try {
-          const snap = await get(ref(firebaseDb(), 'contactos'));
+          const snap = await get(ref(firebaseDb(), DB.contactos));
           const data = snap.val() || {};
           setMensajes(Object.entries(data).map(([id, value]) => ({ id, ...value })).reverse());
         } catch (err) {
@@ -48,7 +49,7 @@ export default function AdminPage() {
 
   const marcarLeido = async (id) => {
     try {
-      await update(ref(firebaseDb(), `contactos/${id}`), { leido: 1 });
+      await update(ref(firebaseDb(), `${DB.contactos}/${id}`), { leido: 1 });
       setMensajes((prev) => prev.map((msg) => (msg.id === id ? { ...msg, leido: 1 } : msg)));
     } catch {
       setAviso('No se pudo marcar como leído.');
@@ -57,21 +58,26 @@ export default function AdminPage() {
 
   const eliminarMensaje = async (id) => {
     try {
-      await remove(ref(firebaseDb(), `contactos/${id}`));
+      await remove(ref(firebaseDb(), `${DB.contactos}/${id}`));
       setMensajes((prev) => prev.filter((msg) => msg.id !== id));
     } catch {
       setAviso('No se pudo eliminar el mensaje.');
     }
   };
 
-  if (user === undefined) return <p className={styles.estado}>Comprobando sesión...</p>;
+  if (user === undefined)
+    return (
+      <main id="contenido" className={styles.panel}>
+        <p className={styles.estado}>Comprobando sesión...</p>
+      </main>
+    );
   if (!user) return <LoginForm aviso={aviso} />;
 
   const noLeidos = mensajes.filter((m) => m.leido === 0);
   const leidos = mensajes.filter((m) => m.leido === 1);
 
   return (
-    <main className={styles.panel}>
+    <main id="contenido" className={styles.panel}>
       <AdminNavbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}

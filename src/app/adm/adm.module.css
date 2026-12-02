@@ -27,7 +27,8 @@
 /* Barra superior y solapas */
 .barra {
   position: sticky;
-  inset-block-start: 0;
+  /* Debajo de la barra del sitio (3,75rem + 1px de borde) */
+  inset-block-start: calc(3.75rem + 1px);
   z-index: 10;
   background: var(--papel);
   border-block-end: 1px solid var(--linea);
@@ -212,18 +213,49 @@
 /* Login */
 .login {
   display: grid;
-  place-items: center;
-  min-block-size: 100dvh;
-  padding: var(--e-4);
+  justify-items: center;
+  padding: var(--e-6) var(--e-4) var(--e-8);
+  background: var(--gris-1);
+}
+
+.loginCaja {
+  display: grid;
+  gap: var(--e-4);
+  inline-size: min(100%, 26rem);
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  justify-self: start;
+  min-block-size: var(--tap);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.volver svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
 }
 
 .loginForm {
   display: grid;
   gap: var(--e-4);
-  inline-size: min(100%, 24rem);
-  padding: var(--e-5);
-  border: 1px solid var(--linea);
+  padding: var(--e-6) var(--e-5);
   border-radius: var(--r-tarjeta);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+.loginTitulo {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.loginBajada {
+  font-size: var(--t-chico);
+  color: var(--texto-2);
 }
 
 .campo {
@@ -231,15 +263,79 @@
   gap: var(--e-1);
 }
 
+.campoCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+}
+
+.enlace {
+  justify-self: start;
+  min-block-size: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta-fuerte);
+  font-size: var(--t-chico);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
 .control {
+  inline-size: 100%;
   min-block-size: var(--tap);
   padding: var(--e-2) var(--e-3);
   border: 1.5px solid var(--marca);
   border-radius: var(--r-campo);
-  background: var(--papel);
+  background: var(--gris-1);
 }
 
 .control:focus-visible {
   outline: 3px solid var(--tinta-fuerte);
   outline-offset: 1px;
+  background: var(--papel);
+}
+
+.claveFila {
+  position: relative;
+}
+
+.claveFila .control {
+  padding-inline-end: calc(var(--tap) + var(--e-2));
+}
+
+.verClave {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.verClave svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.exito {
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-campo);
+  background: var(--fondo-suave);
+  color: var(--tinta-fuerte);
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .login {
+    padding-block: var(--e-8) var(--e-9);
+  }
 }

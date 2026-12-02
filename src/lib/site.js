@@ -36,6 +36,17 @@ export const OG_BASE = {
   images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Juan Cruz Zucco, abogado en Chajarí, Entre Ríos" }],
 };
 
+/**
+ * Rama del estudio en la base compartida: abogados/<abogado>/...
+ * Ahí viven su perfil, el estudio, los administradores, las consultas y los límites de envío.
+ */
+export const DB_RAIZ = "abogados/zucco";
+export const DB = {
+  admins: `${DB_RAIZ}/admins`,
+  contactos: `${DB_RAIZ}/contactos`,
+  limites: `${DB_RAIZ}/limites`,
+};
+
 export const GREETING = "Hola, Dr. Zucco. Quiero hacer una consulta";
 
 /** Link de WhatsApp con mensaje precargado. Nunca incluye datos personales. */

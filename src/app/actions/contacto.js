@@ -5,6 +5,7 @@ import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { validarContacto } from "@/lib/contacto";
+import { DB } from "@/lib/site";
 
 const VENTANA_MS = 60 * 60 * 1000; // 1 hora
 const MAX_POR_VENTANA = 5;
@@ -26,7 +27,7 @@ async function claveDeLimite() {
 /** Cuenta el envío y devuelve false si la IP superó el límite. Transacción: vale entre instancias. */
 async function permitirEnvio(db, clave) {
   const ahora = Date.now();
-  const res = await db.ref(`limites/contacto/${clave}`).transaction((actual) => {
+  const res = await db.ref(`${DB.limites}/contacto/${clave}`).transaction((actual) => {
     if (!actual || ahora - actual.inicio > VENTANA_MS) return { inicio: ahora, n: 1 };
     if (actual.n >= MAX_POR_VENTANA) return; // aborta: no suma
     return { inicio: actual.inicio, n: actual.n + 1 };
@@ -66,7 +67,7 @@ export async function enviarContacto(_estadoPrevio, formData) {
         valores: resultado.valores,
       };
     }
-    await db.ref("contactos").push({ ...resultado.valores, fecha: new Date().toISOString(), leido: 0 });
+    await db.ref(DB.contactos).push({ ...resultado.valores, fecha: new Date().toISOString(), leido: 0 });
     return { ok: true };
   } catch (err) {
     // Solo el código del error: nunca los datos de la persona.
