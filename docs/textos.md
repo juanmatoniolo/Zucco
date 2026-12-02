@@ -50,7 +50,7 @@ Reglas:
 
 ### Primera pantalla
 - **h1:** Abogado en Chajarí
-- **Bajada:** Laboral, accidentes, sucesiones, salud y ciudadanía. Hablás directo con Juan Cruz Zucco.
+- **Bajada:** Laboral, accidentes, sucesiones, salud y ciudadanía, en Chajarí y la zona.
 - **Casillero:** Mi consulta es por
   - Despido o trabajo
   - Accidente de trabajo

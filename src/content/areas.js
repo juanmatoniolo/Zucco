@@ -10,7 +10,7 @@ export const AREAS = [
     problem: "Te despidieron, no te pagan lo que corresponde o trabajás sin estar registrado.",
     title: "Abogado laboral en Chajarí: despidos y accidentes",
     description:
-      "Despidos, indemnizaciones, trabajo no registrado, accidentes de trabajo y reclamos a la ART en Chajarí. Hablás directo con el abogado Juan Cruz Zucco.",
+      "Despidos, indemnizaciones, trabajo no registrado, accidentes de trabajo y reclamos a la ART en Chajarí, Entre Ríos. Abogado Juan Cruz Zucco.",
     h1: "Abogado laboral en Chajarí",
     answer:
       "Si te despidieron, no te pagan lo que corresponde, trabajás sin registrar o tuviste un accidente o una enfermedad por tu trabajo, podés reclamar. Juan Cruz Zucco revisa tu situación, te explica qué te corresponde y te acompaña en el reclamo, primero por la vía extrajudicial y, si hace falta, en juicio.",
@@ -54,7 +54,7 @@ export const AREAS = [
     problem: "Tuviste un choque o sufriste un daño y alguien tiene que responder.",
     title: "Accidentes de tránsito y daños en Chajarí",
     description:
-      "Reclamos por accidentes de tránsito y daños y perjuicios en Chajarí: gastos médicos, reparación, días sin trabajar. Consultá directo con Juan Cruz Zucco.",
+      "Reclamos por accidentes de tránsito y daños y perjuicios en Chajarí: gastos médicos, reparación, días sin trabajar. Abogado Juan Cruz Zucco.",
     h1: "Accidentes de tránsito y daños y perjuicios",
     answer:
       "Si tuviste un choque, te atropellaron o sufriste un daño por culpa de otra persona o empresa, podés reclamar una indemnización por lo que perdiste: gastos médicos, reparación del vehículo, días sin trabajar y otros perjuicios. Juan Cruz Zucco analiza tu caso y reclama ante el responsable y su aseguradora.",

@@ -33,7 +33,7 @@ export const OG_BASE = {
   type: "website",
   locale: "es_AR",
   siteName: SITE.name,
-  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Juan Cruz Zucco, abogado en Chajarí, Entre Ríos" }],
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Logo del Estudio Jurídico Juan Cruz Zucco" }],
 };
 
 /**

@@ -11,7 +11,7 @@ export const viewport = {
 };
 
 const DESCRIPCION =
-  "Abogado en Chajarí: laboral, accidentes, sucesiones, amparos de salud y ciudadanía. Hablás directo con Juan Cruz Zucco. Consultá por WhatsApp.";
+  "Abogado en Chajarí, Entre Ríos: derecho laboral, accidentes, sucesiones, amparos de salud y ciudadanía argentina. Consultá por WhatsApp.";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),

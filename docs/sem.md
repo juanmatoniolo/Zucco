@@ -24,7 +24,7 @@ Plan para Google Ads. **No se crea ninguna campaña desde el código**: la cuent
 | Ciudadanía | "ciudadanía argentina abogado", "carta de ciudadanía", "trámite ciudadanía argentina" | `/ciudadania-argentina` | Ciudadanía argentina |
 
 Descripciones (≤ 90 caracteres), sin promesas:
-- "Hablás directo con Juan Cruz Zucco. Consultá por WhatsApp. Mitre 1291, Chajarí."
+- "Abogado en Chajarí. Consultá por WhatsApp. Mitre 1291, Chajarí."
 - "Abogado con matrícula en Entre Ríos, CABA y fuero federal. Escribinos hoy."
 
 ## Palabras clave negativas (todas las campañas)

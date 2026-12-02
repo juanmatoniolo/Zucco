@@ -48,7 +48,7 @@ export default function HomePage() {
             <div className={styles.portadaBloque}>
               <h1 id="titulo">Abogado en Chajarí</h1>
               <p className={styles.bajada}>
-                Laboral, accidentes, sucesiones, salud y ciudadanía. Hablás directo con {SITE.lawyer}.
+                Laboral, accidentes, sucesiones, salud y ciudadanía, en Chajarí y la zona.
               </p>
             </div>
           </div>
