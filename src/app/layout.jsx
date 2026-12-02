@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import JsonLd from "@/components/JsonLd";
+import Medicion from "@/components/Medicion";
 import { AREAS } from "@/content/areas";
 import { grafoSitio } from "@/lib/jsonld";
 import { OG_BASE, SITE } from "@/lib/site";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
         <JsonLd data={grafoSitio(AREAS)} />
         {children}
         <Analytics />
+        <Medicion />
       </body>
     </html>
   );

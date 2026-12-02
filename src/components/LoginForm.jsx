@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { firebaseAuth } from '@/lib/firebase';
 import styles from '@/app/adm/adm.module.css';
 
 export default function LoginForm({ aviso }) {
@@ -16,7 +16,7 @@ export default function LoginForm({ aviso }) {
         setEnviando(true);
         setError('');
         try {
-            await signInWithEmailAndPassword(auth, String(form.get('email')), String(form.get('password')));
+            await signInWithEmailAndPassword(firebaseAuth(), String(form.get('email')), String(form.get('password')));
         } catch (err) {
             // Mensaje único: no revela si la cuenta existe.
             setError(

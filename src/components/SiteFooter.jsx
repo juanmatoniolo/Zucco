@@ -8,7 +8,7 @@ import styles from "./SiteFooter.module.css";
 
 export default function SiteFooter() {
   return (
-    <footer className={styles.pie}>
+    <footer className={styles.pie} data-ubicacion="pie">
       <div className={`contenedor ${styles.grilla}`}>
         <div className={styles.estudio}>
           <Image src="/marca/logo-verde.webp" alt="" width={48} height={48} />

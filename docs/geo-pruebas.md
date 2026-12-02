@@ -21,6 +21,8 @@ Preguntas para hacer en ChatGPT, Gemini, Claude y Perplexity una vez publicado e
 - Respuesta directa de 40 a 60 palabras al inicio de cada página de servicio.
 - Autor, revisor y fecha de revisión visibles en cada área.
 - Nombre, dirección y teléfono iguales en todo el sitio.
+- `/llms.txt`: resumen en texto plano con datos, áreas y preguntas, generado desde el mismo contenido del sitio. Es una propuesta abierta que no todos los asistentes leen; no reemplaza lo anterior.
+- `robots.txt` permite a todos los rastreadores, incluidos los de asistentes con IA.
 
 ## Lo que depende del estudio (fuera del sitio)
 

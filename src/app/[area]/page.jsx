@@ -40,7 +40,7 @@ export default async function AreaPage({ params }) {
       <main id="contenido">
         <JsonLd data={paginaArea(area)} />
         <JsonLd data={faqPage(area.faqs, `/${area.slug}`)} />
-        <section className={styles.hoja} aria-labelledby="titulo">
+        <section className={styles.hoja} aria-labelledby="titulo" data-ubicacion="area">
           <div className={`contenedor ${styles.hojaInterior}`}>
             <div className={styles.hojaTexto}>
             <nav aria-label="Migas de pan">

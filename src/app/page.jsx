@@ -55,7 +55,7 @@ export default function HomePage() {
         </section>
 
         {/* Ingreso: qué le pasó a la persona */}
-        <section className={styles.ingreso} aria-label="Elegí el tema de tu consulta">
+        <section className={styles.ingreso} aria-label="Elegí el tema de tu consulta" data-ubicacion="portada">
           <div className="contenedor">
             <Intake />
           </div>
@@ -137,7 +137,7 @@ export default function HomePage() {
         </section>
 
         {/* Preguntas frecuentes */}
-        <section id="preguntas" className={`${styles.seccion} ${styles.seccionGris}`} aria-labelledby="preguntas-titulo">
+        <section data-ubicacion="preguntas" id="preguntas" className={`${styles.seccion} ${styles.seccionGris}`} aria-labelledby="preguntas-titulo">
           <div className="contenedor">
             <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
             <div className={styles.faqs}>

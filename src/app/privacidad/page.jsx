@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { OG_BASE, SITE } from "@/lib/site";
+import { MEDICION_ACTIVA } from "@/lib/medicion";
 import styles from "./privacidad.module.css";
 
 export const metadata = {
@@ -53,8 +54,9 @@ export default function PrivacidadPage() {
           <div>
             <dt className="etiqueta">Medición</dt>
             <dd>
-              Si se activa la medición del sitio, se informa acá qué herramienta se usa. Nunca se envían tus datos de
-              contacto ni el contenido de tu consulta.
+              {MEDICION_ACTIVA
+                ? "Usamos Vercel Web Analytics, que cuenta visitas sin cookies, y Google Analytics y, si hay anuncios activos, la medición de conversiones de Google Ads para contar visitas y clics en los botones de contacto. Desactivamos la publicidad personalizada y Google Signals. Nunca se envían tus datos de contacto ni el contenido de tu consulta."
+                : "Usamos Vercel Web Analytics, que cuenta visitas de forma agregada y sin cookies. Nunca se envían tus datos de contacto ni el contenido de tu consulta."}
             </dd>
           </div>
         </dl>

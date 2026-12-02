@@ -15,7 +15,7 @@ const LINKS = [
 // listado se muestra en línea.
 export default function SiteHeader() {
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-ubicacion="encabezado">
       <a className="saltar" href="#contenido">
         Saltar al contenido
       </a>

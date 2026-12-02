@@ -1,5 +1,6 @@
 // Cliente de Firebase para el navegador (solo /adm). Estos valores son públicos por diseño:
 // lo que protege la base son las reglas y el inicio de sesión.
+// Se inicializa recién al usarse, en el navegador: así el build no depende de las variables.
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getDatabase } from "firebase/database";
@@ -12,9 +13,7 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Evitar inicializar dos veces en dev/hot-reload
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+const app = () => (getApps().length ? getApp() : initializeApp(firebaseConfig));
 
-export const auth = getAuth(app);
-export const db = getDatabase(app);
-export default app;
+export const firebaseAuth = () => getAuth(app());
+export const firebaseDb = () => getDatabase(app());

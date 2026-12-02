@@ -6,7 +6,7 @@ import styles from "./Cierre.module.css";
 /** Franja de cierre de contacto. `tema` precarga el mensaje de WhatsApp. */
 export default function Cierre({ tema }) {
   return (
-    <section className={styles.cierre} aria-labelledby="cierre-titulo">
+    <section className={styles.cierre} aria-labelledby="cierre-titulo" data-ubicacion="cierre">
       <div className={`contenedor ${styles.interior}`}>
         <div>
           <h2 id="cierre-titulo">¿Tenés una consulta?</h2>

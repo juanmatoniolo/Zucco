@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { ref, get, update, remove } from 'firebase/database';
-import { auth, db } from '@/lib/firebase';
+import { firebaseAuth, firebaseDb } from '@/lib/firebase';
 import LoginForm from '@/components/LoginForm';
 import AdminNavbar from './AdminNavbar';
 import MensajeCard from './MensajeCard';
@@ -19,7 +19,7 @@ export default function AdminPage() {
 
   useEffect(
     () =>
-      onAuthStateChanged(auth, async (u) => {
+      onAuthStateChanged(firebaseAuth(), async (u) => {
         setUser(u);
         if (!u) {
           setMensajes([]);
@@ -27,13 +27,13 @@ export default function AdminPage() {
         }
         setLoading(true);
         try {
-          const snap = await get(ref(db, 'contactos'));
+          const snap = await get(ref(firebaseDb(), 'contactos'));
           const data = snap.val() || {};
           setMensajes(Object.entries(data).map(([id, value]) => ({ id, ...value })).reverse());
         } catch (err) {
           if (err?.message?.includes('Permission denied')) {
             setAviso('Esta cuenta no tiene acceso al panel.');
-            await signOut(auth);
+            await signOut(firebaseAuth());
           } else {
             setAviso('No se pudieron cargar los mensajes.');
           }
@@ -44,11 +44,11 @@ export default function AdminPage() {
     []
   );
 
-  const handleLogout = () => signOut(auth);
+  const handleLogout = () => signOut(firebaseAuth());
 
   const marcarLeido = async (id) => {
     try {
-      await update(ref(db, `contactos/${id}`), { leido: 1 });
+      await update(ref(firebaseDb(), `contactos/${id}`), { leido: 1 });
       setMensajes((prev) => prev.map((msg) => (msg.id === id ? { ...msg, leido: 1 } : msg)));
     } catch {
       setAviso('No se pudo marcar como leído.');
@@ -57,7 +57,7 @@ export default function AdminPage() {
 
   const eliminarMensaje = async (id) => {
     try {
-      await remove(ref(db, `contactos/${id}`));
+      await remove(ref(firebaseDb(), `contactos/${id}`));
       setMensajes((prev) => prev.filter((msg) => msg.id !== id));
     } catch {
       setAviso('No se pudo eliminar el mensaje.');

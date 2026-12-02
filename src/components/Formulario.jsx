@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { enviarContacto } from '@/app/actions/contacto';
 import { LIMITES } from '@/lib/contacto';
+import { ADS_LABEL_LEAD, conversionAds, medir } from '@/lib/medicion';
 import styles from './Formulario.module.css';
 
 const inicial = { ok: false };
@@ -35,6 +36,14 @@ export default function Formulario() {
     const formRef = useRef(null);
     const v = estado.valores || {};
     const e = estado.errores || {};
+
+    // Consulta guardada en el servidor: única conversión confirmada. Sin datos de la persona.
+    useEffect(() => {
+        if (estado.ok) {
+            medir('generate_lead', { ubicacion: 'formulario' });
+            conversionAds(ADS_LABEL_LEAD);
+        }
+    }, [estado.ok]);
 
     // Tras un envío con errores, llevar el foco al primer campo inválido para que se anuncie.
     useEffect(() => {

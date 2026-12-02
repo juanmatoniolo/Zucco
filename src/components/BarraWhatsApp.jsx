@@ -28,7 +28,7 @@ export default function BarraWhatsApp({ tema }) {
   }, []);
 
   return (
-    <div className={styles.barra} data-barra-wa="" data-oculta={oculta || undefined}>
+    <div className={styles.barra} data-barra-wa="" data-ubicacion="barra" data-oculta={oculta || undefined}>
       <a
         className="boton boton-wa"
         href={whatsappUrl(tema)}
