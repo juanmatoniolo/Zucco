@@ -71,4 +71,4 @@ Mismos tokens, sin fotos ni efectos. Solapas con subrayado verde, tarjetas de me
 
 ## Íconos
 
-Logo blanco sobre verde #2e6b3c: círculo para favicon e ícono "any" de la PWA; cuadrado para Apple y para el ícono maskable de Android.
+Logo blanco sobre fondo oscuro #202124, cuadrado: favicon (16, 32 y 48 px), pestaña (96 px), Apple (180 px) y PWA (192 y 512 px, más versión maskable con margen). La imagen para compartir en redes sigue en verde.
