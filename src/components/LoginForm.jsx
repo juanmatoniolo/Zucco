@@ -2,9 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
-import { LuArrowLeft, LuEye, LuEyeOff } from 'react-icons/lu';
+import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { firebaseAuth } from '@/lib/firebase';
 import styles from '@/app/adm/adm.module.css';
 

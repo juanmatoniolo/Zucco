@@ -1,26 +1,38 @@
 'use client';
 
-import Image from 'next/image';
+import { LuRefreshCw } from 'react-icons/lu';
 import styles from './adm.module.css';
 
-const SOLAPAS = [
-    { id: 'noLeidos', label: 'No leídos' },
-    { id: 'leidos', label: 'Leídos' },
-];
+/** Título, resumen, botón de actualizar y solapas de la lista de consultas. */
+export default function AdminNavbar({ activeTab, setActiveTab, noLeidos, leidos, onRefresh, cargando }) {
+    const solapas = [
+        { id: 'noLeidos', label: 'No leídas', n: noLeidos },
+        { id: 'leidos', label: 'Leídas', n: leidos },
+    ];
 
-export default function AdminNavbar({ activeTab, setActiveTab, noLeidosCount, onLogout }) {
     return (
-        <header className={styles.barra}>
+        <div className={styles.barra}>
             <div className={styles.barraFila}>
-                <Image src="/marca/logo-verde.webp" alt="" width={36} height={36} />
-                <h1 className={styles.titulo}>Consultas</h1>
-                <button type="button" onClick={onLogout} className={styles.botonSecundario}>
-                    Cerrar sesión
+                <div>
+                    <h1 className={styles.titulo}>Consultas</h1>
+                    <p className={styles.resumen}>
+                        {noLeidos === 1 ? '1 sin leer' : `${noLeidos} sin leer`} · {noLeidos + leidos} en total
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    onClick={onRefresh}
+                    className={styles.botonSecundario}
+                    disabled={cargando}
+                    aria-label="Actualizar consultas"
+                >
+                    <LuRefreshCw aria-hidden="true" className={cargando ? styles.girando : undefined} />
+                    <span className={styles.ocultarMovil}>Actualizar</span>
                 </button>
             </div>
 
-            <div role="tablist" aria-label="Estado de los mensajes" className={styles.solapas}>
-                {SOLAPAS.map((s) => (
+            <div role="tablist" aria-label="Estado de las consultas" className={styles.solapas}>
+                {solapas.map((s) => (
                     <button
                         key={s.id}
                         id={`solapa-${s.id}`}
@@ -32,15 +44,12 @@ export default function AdminNavbar({ activeTab, setActiveTab, noLeidosCount, on
                         onClick={() => setActiveTab(s.id)}
                     >
                         {s.label}
-                        {s.id === 'noLeidos' && noLeidosCount > 0 && (
-                            <span className={styles.contador}>
-                                {noLeidosCount}
-                                <span className="visually-hidden"> sin leer</span>
-                            </span>
-                        )}
+                        <span className={s.id === 'noLeidos' && s.n > 0 ? styles.contador : styles.contadorGris}>
+                            {s.n}
+                        </span>
                     </button>
                 ))}
             </div>
-        </header>
+        </div>
     );
 }

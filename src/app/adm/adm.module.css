@@ -1,9 +1,140 @@
 /* Panel (Operate): mismos tokens, sin recursos de la portada. Pensado para el celular. */
 
+.shell {
+  min-block-size: 100dvh;
+  background: var(--gris-1);
+}
+
+/* Encabezado propio del panel */
+.adminHeader {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+}
+
+.adminHeaderFila {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  inline-size: min(100% - 2rem, 64rem);
+  min-block-size: 3.5rem;
+  margin-inline: auto;
+}
+
+.adminMarca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin-inline-end: auto;
+  min-inline-size: 0;
+}
+
+.adminMarca img {
+  border-radius: 50%;
+  background: var(--papel);
+  padding: 2px;
+}
+
+.adminNombre {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.adminSub {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--linea-suave);
+}
+
+.adminAcciones {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.adminEnlace,
+.adminSalir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-block-size: var(--tap);
+  padding-inline: var(--e-3);
+  border: 0;
+  border-radius: var(--r-boton);
+  background: transparent;
+  color: var(--papel);
+  font-size: var(--t-chico);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.adminSalir {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.adminEnlace svg,
+.adminSalir svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+@media (hover: hover) {
+  .adminEnlace:hover,
+  .adminSalir:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+}
+
+.adminHeader :focus-visible {
+  outline-color: var(--papel);
+}
+
+.adminEmail {
+  display: none;
+  max-inline-size: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t-chico);
+  color: var(--linea-suave);
+}
+
+/* En celular los botones del encabezado quedan solo con ícono */
+@media (max-width: 39.99rem) {
+  .adminEnlace span,
+  .adminSalir span,
+  .ocultarMovil {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .adminEnlace,
+  .adminSalir {
+    inline-size: var(--tap);
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  .adminEmail {
+    display: block;
+  }
+}
+
 .panel {
   inline-size: min(100% - 2rem, 48rem);
   margin-inline: auto;
-  padding-block: var(--e-4) var(--e-8);
+  padding-block: var(--e-5) var(--e-8);
 }
 
 .estado,
@@ -13,38 +144,60 @@
 }
 
 .vacio {
-  background: var(--gris-1);
   border-radius: var(--r-tarjeta);
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1px var(--linea);
 }
 
 .aviso {
   padding: var(--e-3) var(--e-4);
   border: 2px solid var(--tinta-fuerte);
   border-radius: var(--r-tarjeta);
+  background: var(--papel);
   font-weight: 700;
 }
 
-/* Barra superior y solapas */
+/* Título, resumen y solapas */
 .barra {
   position: sticky;
-  /* Debajo de la barra del sitio (3,75rem + 1px de borde) */
-  inset-block-start: calc(3.75rem + 1px);
+  inset-block-start: 3.5rem;
   z-index: 10;
-  background: var(--papel);
-  border-block-end: 1px solid var(--linea);
   margin-block-end: var(--e-4);
+  background: var(--gris-1);
+  border-block-end: 1px solid var(--linea);
 }
 
 .barraFila {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--e-3);
-  padding-block: var(--e-3);
+  padding-block: var(--e-3) var(--e-2);
 }
 
 .titulo {
-  margin-inline-end: auto;
   font-size: 1.5rem;
+}
+
+.resumen {
+  font-size: var(--t-chico);
+  color: var(--texto-2);
+}
+
+.girando {
+  animation: girar 900ms linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .girando {
+    animation: none;
+  }
 }
 
 .solapas {
@@ -65,19 +218,29 @@
   cursor: pointer;
 }
 
-.solapa[aria-selected="true"] {
+.solapa[aria-selected=true] {
   color: var(--tinta-fuerte);
   border-block-end-color: var(--tinta-fuerte);
 }
 
-.contador {
+.contador,
+.contadorGris {
   min-inline-size: 1.5rem;
   padding: 0 var(--e-2);
   border-radius: 999px;
-  background: var(--tinta-fuerte);
-  color: var(--papel);
   font-size: 0.8125rem;
   text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador {
+  background: var(--tinta-fuerte);
+  color: var(--papel);
+}
+
+.contadorGris {
+  background: var(--gris-2);
+  color: var(--texto-2);
 }
 
 /* Lista de mensajes */
@@ -164,7 +327,8 @@
   color: var(--papel);
 }
 
-.botonPrincipal[disabled] {
+.botonPrincipal[disabled],
+.botonSecundario[disabled] {
   opacity: 0.6;
   cursor: progress;
 }
@@ -222,21 +386,6 @@
   display: grid;
   gap: var(--e-4);
   inline-size: min(100%, 26rem);
-}
-
-.volver {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e-2);
-  justify-self: start;
-  min-block-size: var(--tap);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.volver svg {
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
 }
 
 .loginForm {
@@ -338,4 +487,13 @@
   .login {
     padding-block: var(--e-8) var(--e-9);
   }
+}
+
+.botonPrincipal svg,
+.botonSecundario svg,
+.botonWa svg,
+.botonPeligro svg {
+  flex-shrink: 0;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
 }
